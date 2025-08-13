@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block title %} Add A Pet {% endblock %}
+
+{% block content %}
+<form id="add_pet_form" method="POST">
+    {{ form.hidden_tag() }}
+
+    {% for field in form if field.widget.input_type != 'hidden' %}
+    <p>
+        {{ field.label }}<br>
+        {{ field }}
+        {% for error in field.errors %}
+            <span style="color:red">{{ error }}</span>
+        {% endfor %}
+    </p>
+    {% endfor %}
+
+    <button type="submit">Submit</button>
+</form>
+{% endblock %}

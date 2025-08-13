@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Adoption Agency{% endblock %}
+
+{% block content %}
+<h1 class="mb-4">Pet Adoption Agency</h1>
+
+<h3>Available Pets</h3>
+<div class="row g-4 mb-4">
+    {% for pet in available_pets %}
+        <div class="col-md-6">
+            <div class="card p-3 h-100">
+                {% if pet.photo_url %}
+                    <img src="{{ pet.photo_url }}" class="img-fluid mb-2" alt="Photo of {{ pet.name }}">
+                {% endif %}
+                <p><strong>Name:</strong> <a href="/{{ pet.id }}">{{ pet.name }}</a></p>
+                <p><strong>Species:</strong> {{ pet.species }}</p>
+                <p><strong>Age:</strong> {{ pet.age }}</p>
+                <p><strong>Notes:</strong> {{ pet.notes }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+<h3>Unavailable Pets</h3>
+<div class="row g-4">
+    {% for pet in unavailable_pets %}
+        <div class="col-md-6">
+            <div class="card p-3 h-100 bg-light text-muted">
+                {% if pet.photo_url %}
+                    <img src="{{ pet.photo_url }}" class="img-fluid mb-2" alt="Photo of {{ pet.name }}">
+                {% endif %}
+                <p><strong>Name:</strong> <a href="/{{ pet.id }}">{{ pet.name }}</a></p>
+                <p><strong>Species:</strong> {{ pet.species }}</p>
+                <p><strong>Age:</strong> {{ pet.age }}</p>
+                <p><strong>Notes:</strong> {{ pet.notes }}</p>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
